@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<meta title="wallpaper finder">
+    wallpaper finder
+</meata><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: white;
+    }
+
+    header {
+      background: #222;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #ff9800;
+    }
+
+    #searchBar {
+      width: 60%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    .wallpaper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .wallpaper-grid img {
+      width: 100%;
+      border-radius: 12px;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .wallpaper-grid img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>pixora</h1>
+    <input type="text" id="searchBar" placeholder="Search wallpapers...">
+  </header>
+
+  <section class="wallpaper-grid" id="wallpaperGrid">
+    
+  </section>
+
+  <script>
+    const wallpapers = [
+      { url: "https://picsum.photos/id/1015/400/600", tags: "nature water river" },
+      { url: "https://picsum.photos/id/1005/400/600", tags: "mountain sky" },
+      { url: "https://picsum.photos/id/1021/400/600", tags: "forest trees" },
+      { url: "https://picsum.photos/id/1022/400/600", tags: "ocean beach" },
+      { url: "https://picsum.photos/id/1018/400/600", tags: "city night" },
+      { url: "https://picsum.photos/id/1035/400/600", tags: "desert sand" },
+      { url: "https://picsum.photos/id/1040/400/600", tags: "sunset clouds" },
+      { url: "https://picsum.photos/id/1050/400/600", tags: "abstract colors" },
+      { url: "https://picsum.photos/id/1060/400/600", tags: "animals wildlife" },
+      { url: "https://picsum.photos/id/1070/400/600", tags: "space stars galaxy" },
+      { url: "https://picsum.photos/id/1080/400/600", tags: "flowers garden" },
+      { url: "https://picsum.photos/seed/1090/400/600", tags: "architecture buildings" },
+      { url: "https://picsum.photos/seed/1100/400/600", tags: "food cuisine" },
+      { url: "https://picsum.photos/seed/1110/400/600", tags: "people portraits" },
+      { url: "https://picsum.photos/seed/1120/400/600", tags: "sports action" },
+      { url: "https://picsum.photos/seed/1130/400/600", tags: "cars vehicles" },
+      { url: "https://picsum.photos/seed/1140/400/600", tags: "music instruments" },
+      { url: "https://picsum.photos/seed/1150/400/600", tags: "travel adventure" },
+      { url: "https://picsum.photos/seed/1150/400/600", tags:"seed" },
+      { url: "https://picsum.photos/seed/1160/400/600", tags: "rainbow colors" },
+      { url: "https://picsum.photos/seed/1170/400/600", tags: "winter snow" },
+      { url: "https://picsum.photos/seed/1180/400/600", tags: "autumn leaves" },
+      { url: "https://picsum.photos/seed/1190/400/600", tags: "spring blossoms" },
+      { url: "https://picsum.photos/seed/1200/400/600", tags: "vintage retro" },
+      { url: "https://picsum.photos/seed/1210/400/600", tags: "minimalist design" }
+    
+    ];
+    const searchBar = document.getElementById("searchBar");
+
+    const grid = document.getElementById("wallpaperGrid");
+
+  
+    function displayWallpapers(list) {
+      grid.innerHTML = "";
+      list.forEach(wp => {
+        const img = document.createElement("img");
+        img.src = wp.url;
+        img.alt = wp.tags;
+        grid.appendChild(img);
+      });
+    }
+
+  
+    displayWallpapers(wallpapers);
+
+  
+    searchBar.addEventListener("input", function () {
+      const query = searchBar.value.toLowerCase();
+      const filtered = wallpapers.filter(wp => wp.tags.includes(query));
+      displayWallpapers(filtered);
+    });
+    
+  </script>
+</body>
+</html>
+
+<body>
+
+</body>
